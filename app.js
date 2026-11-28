@@ -86,6 +86,9 @@ try {
 const month = $("month");
 const edit = $("edit");
 const settings = $("settings");
+document.querySelector(".settings-link")?.addEventListener("click", () => {
+  $("preferences").open = true;
+});
 let editing = null;
 month.value = assignedMonth(localNow().date,state.settings);
 function save(next, message) {
@@ -112,6 +115,10 @@ function render() {
   $("empty").hidden = records.length > 0;
   $("history").replaceChildren(...records.map(([date,record]) => {
     const row = document.createElement("li");
+    const icon = document.createElement("span");
+    icon.className = "shift-icon " + record.shift;
+    icon.textContent = record.shift === "day" ? "☀" : "☾";
+    icon.setAttribute("aria-hidden","true");
     const body = document.createElement("div");
     const title = document.createElement("strong");
     const meta = document.createElement("small");
@@ -124,7 +131,7 @@ function render() {
     button.setAttribute("aria-label","Sửa công ngày " + dateLabel(date));
     button.onclick = () => openEditor(date,record);
     body.append(title,meta);
-    row.append(body,button);
+    row.append(icon,body,button);
     return row;
   }));
 }

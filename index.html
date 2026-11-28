@@ -1,9 +1,37 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#092c24"><meta name="apple-mobile-web-app-capable" content="yes"><title>Chấm công cá nhân</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><header><div class="shell"><span class="brand">◷</span><div><strong>Sổ công</strong><small>Chấm công cá nhân</small></div></div></header>
-<main class="shell"><section class="hero"><p id="today"></p><h1 id="clock">00:00:00</h1><p id="suggest"></p><button class="primary" id="stamp">Chấm công ngay</button><label class="check"><input type="checkbox" id="quickOt"> Tăng ca thêm 2 giờ 30 phút</label><p id="notice" role="status"></p></section>
-<section class="panel"><div class="heading"><h2>Tổng kết kỳ công</h2><input type="month" id="month" aria-label="Tháng tính công"></div><p id="range" class="muted"></p><div class="metrics"><div><small>Số công</small><strong id="total"></strong></div><div><small>Giờ tăng ca</small><strong id="hours"></strong></div><div><small>Lương ước tính</small><strong id="pay"></strong></div></div><p id="payNote" class="muted"></p></section>
-<section class="panel"><div class="heading"><h2>Lịch sử chấm công</h2><button id="add">+ Thêm công</button></div><p id="empty" class="muted">Kỳ này chưa có bản ghi.</p><ul id="history"></ul></section>
-<details class="panel"><summary>Cài đặt kỳ công và lương</summary><form id="settings"><div class="grid">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142a25"><meta name="apple-mobile-web-app-capable" content="yes"><title>Chấm công cá nhân</title><link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script></head>
+<body><header><div class="shell header-inner">
+  <div class="identity"><span class="brand" aria-hidden="true"><i></i></span><div><strong>Sổ công</strong><small>Chấm công cá nhân</small></div></div>
+  <a class="settings-link" href="#preferences" aria-label="Mở cài đặt kỳ công và lương"><span aria-hidden="true">⚙</span> Cài đặt</a>
+</div></header>
+<main class="shell dashboard">
+<section class="hero" aria-label="Chấm công">
+  <div class="hero-main">
+    <p id="today"></p>
+    <p id="clock" aria-label="Giờ hiện tại">00:00:00</p>
+    <p id="suggest"></p>
+  </div>
+  <div class="hero-actions">
+    <button class="primary" id="stamp"><span aria-hidden="true">✓</span> Chấm công ngay</button>
+    <label class="check quick-check"><input type="checkbox" id="quickOt"> Tăng ca thêm 2 giờ 30 phút</label>
+  </div>
+  <p id="notice" role="status"></p>
+</section>
+<section class="panel overview">
+  <div class="heading"><h1>Tổng kết kỳ công</h1><input type="month" id="month" aria-label="Tháng tính công"></div>
+  <p id="range" class="muted"></p>
+  <div class="metrics">
+    <div class="metric work"><span class="metric-icon" aria-hidden="true">✓</span><small>Số công</small><strong id="total"></strong></div>
+    <div class="metric overtime"><span class="metric-icon" aria-hidden="true">◷</span><small>Giờ tăng ca</small><strong id="hours"></strong></div>
+    <div class="metric salary"><span class="metric-icon" aria-hidden="true">₫</span><small>Lương ước tính</small><strong id="pay"></strong></div>
+  </div>
+  <p id="payNote" class="muted"></p>
+</section>
+<section class="panel history-panel">
+  <div class="heading"><h2>Lịch sử chấm công</h2><button id="add">+ Thêm công</button></div>
+  <div id="empty" class="empty"><span aria-hidden="true">☷</span><p>Kỳ này chưa có bản ghi.</p></div>
+  <ul id="history"></ul>
+</section>
+<details class="panel preferences" id="preferences"><summary>Cài đặt kỳ công và lương</summary><form id="settings"><div class="grid">
 <label>Ngày bắt đầu kỳ<input name="start" type="number" min="1" max="28" required></label><label>Ngày cuối tính công<input name="close" type="number" min="1" max="28" required></label>
 <label>Lương cơ bản tháng (đ)<input name="base" type="number" min="0" placeholder="Theo hợp đồng"></label><label>Số công chuẩn<input name="standard" type="number" min="1" max="31" step="0.5"></label>
 <label>Giờ trả lương mỗi công<input name="paid" type="number" min="0.5" max="24" step="0.5" required></label><label>Phụ cấp một ca tối (đ)<input name="night" type="number" min="0"></label>
