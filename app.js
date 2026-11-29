@@ -1,5 +1,5 @@
 "use strict";
-const defaults = {start:25,close:26,base:null,standard:null,paid:8,night:null,dayRate:null,nightRate:null};
+const defaults = {close:26,base:null,standard:null,paid:null,night:null,dayRate:null,nightRate:null};
 const key = "so-cong-v1";
 const zone = "Asia/Ho_Chi_Minh";
 const dateFormat = new Intl.DateTimeFormat("sv-SE", {timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
@@ -25,11 +25,12 @@ function monthOffset(month, step) {
 }
 const pad = value => String(value).padStart(2,"0");
 function period(month, settings) {
-  return [monthOffset(month,-1) + "-" + pad(settings.start),month + "-" + pad(settings.close)];
+  const signOff = month + "-" + pad(settings.close);
+  return [monthOffset(month,-1) + "-" + pad(settings.close),offset(signOff,-1),signOff];
 }
 function assignedMonth(date, settings) {
   const month = date.slice(0,7);
-  return Number(date.slice(8,10)) >= settings.start ? monthOffset(month,1) : month;
+  return Number(date.slice(8,10)) >= settings.close ? monthOffset(month,1) : month;
 }
 function suggested(local) {
   const hour = Number(local.time.slice(0,2));
@@ -40,10 +41,11 @@ function totals(records, settings, adjustments) {
   const nighttime = records.filter(r => r.shift === "night" && r.ot).length * 2.5;
   const nights = records.filter(r => r.shift === "night").length;
   const hours = daytime + nighttime;
-  const ready = settings.base !== null && settings.standard > 0 && (!daytime || settings.dayRate !== null) && (!nighttime || settings.nightRate !== null);
+  const ready = settings.base !== null && settings.standard > 0 &&
+    (!hours || settings.paid > 0) && (!daytime || settings.dayRate !== null) && (!nighttime || settings.nightRate !== null);
   if (!ready) return {hours,pay:null};
   const daily = settings.base / settings.standard;
-  const overtime = daily / settings.paid * (daytime * (settings.dayRate ?? 0) + nighttime * (settings.nightRate ?? 0));
+  const overtime = hours ? daily / settings.paid * (daytime * (settings.dayRate ?? 0) + nighttime * (settings.nightRate ?? 0)) : 0;
   const pay = daily * records.length + overtime + nights * (settings.night ?? 0) + (adjustments.allowance ?? 0) - (adjustments.deduction ?? 0);
   return {hours,pay};
 }
@@ -60,11 +62,10 @@ function validate(data) {
     if (value !== null && (!Number.isFinite(value) || value < 0)) throw Error("Cài đặt trong bản sao không hợp lệ.");
     result.settings[field] = value;
   }
-  const {start,close,standard,paid} = result.settings;
-  for (const day of [start,close]) {
-    if (!Number.isInteger(day) || day < 1 || day > 31) throw Error("Ngày trong bản sao không hợp lệ.");
-  }
-  if (start > 28 || close > 28 || !(paid >= 0.5 && paid <= 24) || (standard !== null && !(standard >= 1 && standard <= 31))) throw Error("Cài đặt công hoặc giờ không hợp lệ.");
+  const {close,standard,paid} = result.settings;
+  if (!Number.isInteger(close) || close < 1 || close > 28 ||
+      (paid !== null && !(paid >= 0.5 && paid <= 24)) ||
+      (standard !== null && !(standard >= 1 && standard <= 31))) throw Error("Cài đặt kỳ công hoặc giờ chuẩn không hợp lệ.");
   for (const [date,record] of Object.entries(data.records)) {
     if (!validDate(date) || !record || !Object.hasOwn(shifts,record.shift) || typeof record.ot !== "boolean" ||
         (record.stamp !== null && (typeof record.stamp !== "string" || !Number.isFinite(Date.parse(record.stamp))))) throw Error("Bản ghi công không hợp lệ.");
@@ -103,15 +104,15 @@ function save(next, message) {
   }
 }
 function render() {
-  const [first,last] = period(month.value,state.settings);
+  const [first,last,signOff] = period(month.value,state.settings);
   const records = Object.entries(state.records).filter(([date]) => date >= first && date <= last).sort(([a],[b]) => b.localeCompare(a));
   const adjustments = state.adjustments[month.value] ?? {};
   const result = totals(records.map(([,record]) => record),state.settings,adjustments);
-  $("range").textContent = dateLabel(first) + " – " + dateLabel(last);
+  $("range").textContent = dateLabel(first) + " – " + dateLabel(last) + " · Ký chốt " + dateLabel(signOff);
   $("total").textContent = number.format(records.length);
   $("hours").textContent = number.format(result.hours) + " giờ";
   $("pay").textContent = result.pay === null ? "—" : currency.format(result.pay);
-  $("payNote").textContent = result.pay === null ? "Điền số công chuẩn, lương cơ bản và hệ số của ca có tăng ca để tính lương." : "Theo lương cơ bản, số công, tăng ca, phụ cấp và khấu trừ đã nhập.";
+  $("payNote").textContent = result.pay === null ? "Điền lương cơ bản, số công chuẩn và, nếu có tăng ca, giờ trả lương mỗi công cùng hệ số tăng ca." : "Theo lương cơ bản, số công, tăng ca, phụ cấp và khấu trừ đã nhập.";
   $("empty").hidden = records.length > 0;
   $("history").replaceChildren(...records.map(([date,record]) => {
     const row = document.createElement("li");
