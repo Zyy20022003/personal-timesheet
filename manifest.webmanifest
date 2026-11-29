@@ -9,7 +9,7 @@
   "background_color": "#172c4b",
   "theme_color": "#172c4b",
   "icons": [
-    {"src": "icons/so-cong-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/so-cong-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "icons/meo-vui-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/meo-vui-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }
