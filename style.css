@@ -164,3 +164,53 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0 13px; }
   .shell { width: calc(100% - 20px); }
   .grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.header-actions { display: flex; align-items: center; gap: 6px; }
+#themeToggle { background: transparent; white-space: nowrap; }
+#themeToggle:hover { background: #e8f1fb; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0d1525;
+  --white: #172238;
+  --ink: #edf4ff;
+  --muted: #b3c3da;
+  --line: #344560;
+  --navy: #111d33;
+  --ice: #b7e7ff;
+}
+[data-theme="dark"] header { background: #111b30; }
+[data-theme="dark"] .settings-link:hover,
+[data-theme="dark"] #themeToggle:hover { background: #273954; }
+[data-theme="dark"] button,
+[data-theme="dark"] .file { background: #24354f; color: var(--ink); }
+[data-theme="dark"] button:hover,
+[data-theme="dark"] .file:hover { background: #304664; }
+[data-theme="dark"] .primary { background: var(--ice); color: #132845; }
+[data-theme="dark"] .primary:hover { background: #d6f2ff; }
+[data-theme="dark"] input:not([type=checkbox]),
+[data-theme="dark"] select { background: #111c30; border-color: #506788; }
+[data-theme="dark"] .metric small { color: #d2def1; }
+[data-theme="dark"] .work { background: #223755; }
+[data-theme="dark"] .work .metric-icon { background: #354f74; color: #d7eaff; }
+[data-theme="dark"] .overtime { background: #302944; }
+[data-theme="dark"] .overtime .metric-icon { background: #47395f; color: #eedcff; }
+[data-theme="dark"] .salary { background: #1d3b40; }
+[data-theme="dark"] .salary .metric-icon { background: #29545b; color: #d5fff3; }
+[data-theme="dark"] .empty { background: #131e32; border-color: #465c7b; }
+[data-theme="dark"] .empty span, [data-theme="dark"] summary::marker { color: #a9c6ec; }
+[data-theme="dark"] .shift-icon { background: #453419; color: #ffdc9a; }
+[data-theme="dark"] .shift-icon.night { background: #403057; color: #edd6ff; }
+[data-theme="dark"] #remove { color: #ffcbc9; background: #512c38; }
+[data-theme="dark"] :focus-visible { outline-color: #a6d9ff; }
+
+@media (max-width: 380px) {
+  .header-inner { flex-wrap: wrap; gap: 6px; padding-block: 8px; }
+  .header-actions { margin-left: auto; }
+  .header-actions .settings-link { padding-inline: 9px; }
+}
+
+.brand { position: relative; overflow: hidden; }
+.brand img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.logo-settings { margin-bottom: 12px; }
+#logoStatus:empty { display: none; }

@@ -1,7 +1,7 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c4b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Chấm công cá nhân</title><link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script></head>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c4b"><meta name="apple-mobile-web-app-capable" content="yes"><title>Chấm công cá nhân</title><link rel="stylesheet" href="style.css?v=4"><script src="theme.js"></script><script defer src="app.js?v=3"></script></head>
 <body><header><div class="shell header-inner">
-  <div class="identity"><span class="brand" aria-hidden="true"><i></i></span><div><strong>Sổ công</strong><small>Chấm công cá nhân</small></div></div>
-  <a class="settings-link" href="#preferences" aria-label="Mở cài đặt kỳ công và lương"><span aria-hidden="true">⚙</span> Cài đặt</a>
+  <div class="identity"><span class="brand" aria-hidden="true"><i></i><img id="brandImage" alt="" hidden></span><div><strong>Sổ công</strong><small>Chấm công cá nhân</small></div></div>
+  <div class="header-actions"><button type="button" id="themeToggle" class="settings-link" aria-label="Giao diện tối" aria-pressed="false"><span aria-hidden="true">☾</span> Tối</button><a class="settings-link" href="#preferences" aria-label="Mở cài đặt kỳ công và lương"><span aria-hidden="true">⚙</span> Cài đặt</a></div>
 </div></header>
 <main class="shell dashboard">
 <section class="hero" aria-label="Chấm công">
@@ -38,6 +38,6 @@
 <label>Hệ số tăng ca sáng<input name="dayRate" type="number" min="0" step="0.01"></label><label>Hệ số tăng ca tối<input name="nightRate" type="number" min="0" step="0.01"></label>
 <label>Tổng phụ cấp kỳ (đ)<input name="allowance" type="number" min="0"></label><label>Tổng khấu trừ kỳ (đ)<input name="deduction" type="number" min="0"></label></div>
 <p class="muted">Kỳ tính từ ngày ký chốt của tháng trước đến hết ngày liền trước ngày ký chốt của tháng này. Công làm vào ngày ký chốt thuộc kỳ mới. Phụ cấp và khấu trừ lấy theo tháng đang chọn.</p><button class="primary">Lưu cài đặt</button><p id="settingsStatus" role="status"></p></form>
-<hr><button id="backup">Sao lưu dữ liệu</button> <label class="file">Khôi phục bản sao<input id="restore" type="file" accept=".json,application/json"></label><p class="muted" id="storage" role="status">Dữ liệu lưu trong trình duyệt trên thiết bị này.</p></details></main>
+<hr><div class="logo-settings"><label class="file">Đổi ảnh logo<input id="logoFile" type="file" accept="image/jpeg,image/png,image/webp"></label><p id="logoStatus" class="muted" role="status"></p></div><button id="backup">Sao lưu dữ liệu</button> <label class="file">Khôi phục bản sao<input id="restore" type="file" accept=".json,application/json"></label><p class="muted" id="storage" role="status">Dữ liệu lưu trong trình duyệt trên thiết bị này.</p></details></main>
 <dialog id="editor"><form id="edit"><div class="heading"><h2 id="editTitle">Thêm công</h2><button type="button" id="cancel" aria-label="Đóng">×</button></div><label>Ngày bắt đầu ca<input name="date" type="date" required></label><label>Ca làm<select name="shift"><option value="day">Ca sáng · 08:00–17:00</option><option value="night">Ca tối · 20:00–05:00 hôm sau</option></select></label><label class="check"><input name="ot" type="checkbox"> Tăng ca thêm 2 giờ 30 phút</label><p id="stampInfo" class="muted"></p><p id="editStatus" role="alert"></p><div class="heading"><button class="primary">Lưu công</button><button type="button" id="remove">Xóa công</button></div></form></dialog>
 </body></html>
